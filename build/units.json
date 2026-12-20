@@ -655964,7 +655964,7 @@
     "__imp__WaitForSingleObject@8": "0x00fdf1c8",
     "__imp___BinkPause_8@8": "0x00fdf3b0",
     "__real@4000000000000000": "0x01011590",
-    "__tolower": "0x00ec67aa",
+    "_tolower": "0x00ec67aa",
     "_strcpy_s": "0x00ec65a6",
     "$SG15753": "0x010f1bb4",
     "$SG15923": "0x010f1c88",
