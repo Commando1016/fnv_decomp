@@ -1014,13 +1014,13 @@ FUN_00ec1ee0_cls* FUN_00ec1ee0_cls::FUN_00ec1ee0(unsigned int auiFlags)
 }
 }  // namespace fnv_00ec1ee0
 
-extern "C" __declspec(dllimport) int __stdcall SetThreadPriorityBoost(void* hThread, int fDisable);
+extern "C" __declspec(dllimport) int __stdcall BinkPause(void* bink, int pause);
 
 // @fnv 0x00ec1fb0
 // pdb: Movie::Pause | MoviePlayer.obj | debug, object-file gap fill, medium
 void FUN_00ec1fb0_class::DisableThreadPriorityBoost()
 {
-    SetThreadPriorityBoost(reinterpret_cast<void*>(reinterpret_cast<int*>(this)[0]), 1);
+    BinkPause(reinterpret_cast<void*>(reinterpret_cast<int*>(this)[0]), 1);
 }
 
 extern "C" __declspec(dllimport) void __stdcall _BinkPause_8(void*, int);
