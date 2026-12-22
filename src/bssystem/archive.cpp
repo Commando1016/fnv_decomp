@@ -1463,7 +1463,7 @@ void FUN_00afc720_shell::EnterInnerCriticalSection()
     if (owner)
     {
         Inner* p = reinterpret_cast<Inner*>(reinterpret_cast<char*>(owner) + sizeof(BSFile));
-        if (!TryEnterCriticalSection((CRITICAL_SECTION*)&p->field))
+        if (!InterlockedDecrement((volatile long*)&p->field))
             p->Slot1();
     }
 }
@@ -3588,7 +3588,7 @@ ArchiveFile::~ArchiveFile()
             if (*pSp != 0)
             {
                 sub = (FUN_00afb520_sub*)((char*)(*pSp) + 0x158);
-                if (TryEnterCriticalSection((CRITICAL_SECTION*)&sub->unk08) == 0)
+                if (InterlockedDecrement((volatile long*)&sub->unk08) == 0)
                 {
                     sub->Slot1();
                 }
