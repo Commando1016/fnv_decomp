@@ -2436,7 +2436,7 @@ void FUN_00ec2f00_cls::AddOrUpdate(void* apKey, unsigned int uiValue)
     m0c++;
 }
 
-extern "C" int __cdecl _tolower(int c);
+extern "C" int __cdecl tolower(int c);
 
 struct FUN_00ec1d50_class
 {
@@ -2462,7 +2462,7 @@ unsigned int FUN_00ec1d50_class::HashString(const char* apString)
     {
     }
     while (*apString)
-        h = (h << 5) + h + (cLower = (char)_tolower(*apString++));
+        h = (h << 5) + h + (cLower = (char)tolower(*apString++));
     return h % unk04;
 }
 
